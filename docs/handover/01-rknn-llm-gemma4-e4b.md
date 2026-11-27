@@ -36,7 +36,7 @@ The conversion script is `convert_e4b.py` (now committed): W8A8, `quantized_algo
 | CPU only | 25.2 | 4.9 |
 | NPU + `RKNPU_CPU_DECODE=32` | 41.3 | 4.9 |
 
-Those numbers are **old**. The fork has since reached pp512 ~290 and tg 9.8 (plain) / 18.8 (MTP). See file 02, which is the fair comparison target.
+Those numbers are **old**. The fork has since reached pp512 ~290 and tg 9.8 (plain) / 18.8 (MTP). See `rk-llama.cpp` `docs/handover/rk3588-results-2026-11.md`, the fair comparison target.
 
 Rockchip's own `benchmark.md` lists Gemma4 **E2B** on RK3588 W8A8 at 11.12 t/s decode (128 in / 64 out); E4B is not listed. A community E2B conversion exists (`Mojo24x7/gemma-4-E2B-it-rkllm-rk3588`) for validating the runtime setup.
 
@@ -47,4 +47,4 @@ Rockchip's own `benchmark.md` lists Gemma4 **E2B** on RK3588 W8A8 at 11.12 t/s d
 3. `export LD_LIBRARY_PATH=~/rknn-llm/rkllm-runtime/Linux/librkllm_api/aarch64; export RKLLM_LOG_LEVEL=1`
 4. `~/rknn-llm/examples/rkllm_api_demo/deploy/build/llm_demo ~/models/gemma-4-E4B-it_W8A8_RK3588.rkllm 64 4096` (the demo binary was built natively on the board: run cmake directly in `deploy/`, the repo's `build-linux.sh` assumes an x86 cross compiler).
 5. Use a ~128-token prompt and 64 new tokens, record prefill/generate t/s and memory, plus a quality check against the fork's W8A8.
-6. Record the result in a new file in this folder. Compare against file 02's current numbers, not the August table.
+6. Record the result in a new file in this folder. Compare against the numbers in `rk-llama.cpp` `docs/handover/rk3588-results-2026-11.md`, not the August table.
